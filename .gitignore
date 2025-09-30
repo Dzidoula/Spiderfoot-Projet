@@ -3,7 +3,7 @@
 /cache/
 /log/
 /spiderfoot.db*
-passwd
+
 spiderfoot.crt
 spiderfoot.key
 
