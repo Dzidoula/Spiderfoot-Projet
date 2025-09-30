@@ -21,6 +21,7 @@ services:
     build:
       context: ./
     volumes:
+      - ./passwd:/home/spiderfoot/.spiderfoot/passwd
       - spiderfoot-data:/var/lib/spiderfoot
     image: spiderfoot
     container_name: spiderfoot

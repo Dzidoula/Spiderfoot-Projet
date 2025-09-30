@@ -495,7 +495,8 @@ def start_web_server(sfWebUiConfig: dict, sfConfig: dict, loggingQueue=None) -> 
     }
 
     secrets = dict()
-    passwd_file = SpiderFootHelpers.dataPath() + '/passwd'
+    passwd_file = SpiderFootHelpers.dataPathConnexion() + '/spiderfoot/passwd'   #SpiderFootHelpers.dataPath() + '/passwd'
+    #print("passwd_file ..... : ", passwd_file)
     if os.path.isfile(passwd_file):
         if not os.access(passwd_file, os.R_OK):
             log.error("Could not read passwd file. Permission denied.")
@@ -523,6 +524,7 @@ def start_web_server(sfWebUiConfig: dict, sfConfig: dict, loggingQueue=None) -> 
 
     if secrets:
         log.info("Enabling authentication based on supplied passwd file.")
+        #print(f"secrets ..... {secrets}")
         conf['/'] = {
             'tools.auth_digest.on': True,
             'tools.auth_digest.realm': web_host,

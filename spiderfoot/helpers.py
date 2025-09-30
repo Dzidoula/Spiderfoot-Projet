@@ -88,6 +88,20 @@ class SpiderFootHelpers():
         if not os.path.isdir(path):
             os.makedirs(path, exist_ok=True)
         return path
+    
+    @staticmethod
+    def dataPathConnexion() -> str:
+        """Returns the file system location of SpiderFoot data and configuration files.
+
+        Returns:
+            str: SpiderFoot data file system path
+        """
+        path = os.getcwd()
+        #if not path:
+        #    path = f"{Path.home()}/.spiderfoot/"
+        #if not os.path.isdir(path):
+        #    os.makedirs(path, exist_ok=True)
+        return path
 
     @staticmethod
     def cachePath() -> str:
