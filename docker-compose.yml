@@ -21,13 +21,18 @@ services:
     build:
       context: ./
     volumes:
-      - ./passwd:/home/spiderfoot/.spiderfoot/passwd
       - spiderfoot-data:/var/lib/spiderfoot
     image: spiderfoot
     container_name: spiderfoot
     ports:
       - "5001:5001"
     restart: unless-stopped
+    networks:
+      - spider-net
+
+networks:
+  spider-net:
+    external: true
 
 volumes:
   spiderfoot-data:

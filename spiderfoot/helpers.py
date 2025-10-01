@@ -83,10 +83,12 @@ class SpiderFootHelpers():
             str: SpiderFoot data file system path
         """
         path = os.environ.get('SPIDERFOOT_DATA')
+        print(f"path ........ {path}")
         if not path:
             path = f"{Path.home()}/.spiderfoot/"
         if not os.path.isdir(path):
             os.makedirs(path, exist_ok=True)
+        print(f"path1 ........ {path}")
         return path
     
     @staticmethod

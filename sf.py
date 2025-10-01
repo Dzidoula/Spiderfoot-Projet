@@ -495,7 +495,8 @@ def start_web_server(sfWebUiConfig: dict, sfConfig: dict, loggingQueue=None) -> 
     }
 
     secrets = dict()
-    passwd_file = SpiderFootHelpers.dataPathConnexion() + '/spiderfoot/passwd'   #SpiderFootHelpers.dataPath() + '/passwd'
+    passwd_file = SpiderFootHelpers.dataPathConnexion() + '/spiderfoot/passwd'#SpiderFootHelpers.dataPath() + 'passwd'
+    print(f"passwd_file ........ {passwd_file}")
     #print("passwd_file ..... : ", passwd_file)
     if os.path.isfile(passwd_file):
         if not os.access(passwd_file, os.R_OK):
